@@ -1,6 +1,7 @@
+jeg vil opdateret readme. er dette godt?
 # dalycare_package
 
-R package for working with the DALYCARE data release on NGC. 
+R package for working with the DALYCARE data on NGC. 
 
 ## Using the package
 
@@ -13,25 +14,13 @@ table_info()                             # list documented tables
 table_info('all_patients')               # purpose, sources, one row, columns, caveats
 ```
 
+See also the user guide: https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2FRH-CLL-LAB%2Fdalycare_package%2Frefs%2Fheads%2Fmain%2Fdocs%2Fdalycare%2520package_help_v4.docx&wdOrigin=BROWSELINK
+
 ## Data dictionaries
 
 - SDS: <https://www.esundhed.dk/Dokumentation?rid=5&tid=7>
 - SUNDK: <https://www.db-dokumentation-sundk.dk/Public/Default.aspx?ReturnUrl=%2f&db2=-9>
 - SP: none exists. Use `table_info()` for the documented tables, or `names()` on a loaded table to see its columns.
-
-## Contents
-
-| Path | Content |
-|---|---|
-| `load_dalycare_package.R`, `load_functions.R`, `help_info.R` | Entry point, loading of functions and lookup tables, help text |
-| `functions/` | Analysis and helper functions (`load_dataset()`, comorbidity indices, prognostic indices, CTCAE, plots, ...) and the functions that build the derived tables of `dalycare_core` (see `docs/core_tables_functions.md`) |
-| `clean_SUNDK/`, `clean_SDS/` | Cleaning functions for the SUNDK registries and the pathology data |
-| `table_info/` | One YAML file per documented table, read by `table_info()` |
-| `docs/` | Longer documentation of derived tables and the help file for the package |
-| `tests/test_package.R` | For package developers only: tests to run on the development version before release |
-| `release_package.R` | For package developers only: promotes `development/` to `current/` and archives the previous release |
-
-The pipeline that produces the import tables is `dalycare_pipeline`; the derived (core) tables are built by `dalycare_core`.
 
 ## Joining tables
 
@@ -44,7 +33,7 @@ linked to a patient through a key in a parent table. The links are listed below.
 | `SDS_resultater` | `dw_ek_kontakt` | `SDS_kontakter` | `dw_ek_kontakt` | LPR3 |
 | `SDS_forloebsmarkoerer` | `dw_ek_forloeb` | `SDS_kontakter` | `dw_ek_forloeb` | LPR3 |
 | `SDS_procedurer_andre` | `dw_ek_forloeb` | `SDS_forloeb` | `dw_ek_forloeb` | LPR3 |
-| `SDS_procedurer_kirurgi` | `dw_ek_forloeb` | `SDS_forloeb` | `dw_ek_forloeb` | LPR3; `CLL_CI()` joins it through `dw_ek_kontakt` to `SDS_kontakter` |
+| `SDS_procedurer_kirurgi` | `dw_ek_forloeb` | `SDS_forloeb` | `dw_ek_forloeb` | LPR3 |
 | `SDS_dimpatologiskdiagnose` | `dw_ek_rekvisition` | `SDS_fctrekvisition` | `dw_ek_rekvisition` | pathology |
 | `SDS_fctpatologiskprocedure` | `dw_ek_rekvisition` | `SDS_fctrekvisition` | `dw_ek_rekvisition` | pathology |
 | `SDS_t_diag` | `v_recnum` | `SDS_t_adm` | `k_recnum` | LPR2 diagnoses |
@@ -70,6 +59,7 @@ Some tables are reference or lookup tables with no patient data (for example
 `SDS_koder`, `SDS_laegemiddel`, `SDS_dimnpu`).
 
 ## Release (for package developers only)
+The pipeline that produces the import tables is `dalycare_pipeline`; the derived (core) tables are built by `dalycare_core`.
 
 This section is only relevant if you maintain the package. Users load the package with `load_dalycare_package.R` and never run the tests or the release.
 
