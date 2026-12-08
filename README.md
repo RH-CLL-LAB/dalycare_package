@@ -1,4 +1,4 @@
-# dalycare_package_v2
+# dalycare_package
 
 R package for working with the DALYCARE data release on NGC. It loads the released tables, holds lookup tables and helper functions, and documents the curated tables.
 
