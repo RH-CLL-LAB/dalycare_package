@@ -1,4 +1,3 @@
-jeg vil opdateret readme. er dette godt?
 # dalycare_package
 
 R package for working with the DALYCARE data on NGC. 
