@@ -15,6 +15,12 @@ table_info('all_patients')               # purpose, sources, one row, columns, c
 
 See also the user guide: https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2FRH-CLL-LAB%2Fdalycare_package%2Frefs%2Fheads%2Fmain%2Fdocs%2Fdalycare%2520package_help_v4.docx&wdOrigin=BROWSELINK
 
+## Citation and documents
+
+Brieghel C, Werling M, et al. The Danish Lymphoid Cancer Research (DALY-CARE) Data Resource: The Basis for Developing Data-Driven Hematology. Clin Epidemiol. 2025;17:131-145. PubMed: <https://pubmed.ncbi.nlm.nih.gov/39996155/>
+
+The protocol, the data processing agreement template and the application are in [docs/](docs/).
+
 ## Data dictionaries
 
 - SDS: <https://www.esundhed.dk/Dokumentation?rid=5&tid=7>
